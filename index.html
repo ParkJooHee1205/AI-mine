@@ -1,0 +1,28 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { JungleGame } from "@/components/JungleGame";
+
+// The home route ships no og:image, so serve-time hosting can inject the
+// project's social preview (explicit og:image or latest screenshot).
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "정글 탈출 — 활 쏘는 소녀의 모험" },
+      {
+        name: "description",
+        content: "꽃 머리띠를 한 소녀가 되어 거미, 멧돼지, 사자를 화살로 물리치고 정글을 탈출하세요.",
+      },
+      { property: "og:title", content: "정글 탈출 — 활 쏘는 소녀의 모험" },
+      {
+        property: "og:description",
+        content: "꽃 머리띠를 한 소녀가 되어 거미, 멧돼지, 사자를 화살로 물리치고 정글을 탈출하세요.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return <JungleGame />;
+}
